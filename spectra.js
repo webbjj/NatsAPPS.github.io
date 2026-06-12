@@ -31,6 +31,8 @@ const LABEL_GROUP = {
     'Mg': 'Mg', 'Na': 'Na', 'Fe': 'Fe', 'TiO': 'TiO',
 };
 
+var seenGroups = new Set();
+
 function pushLine(wavelength, label) {
     const group = LABEL_GROUP[label] ?? label;
     const color = SPECIES_COLORS[group] ?? '#FFFFFF';
@@ -100,7 +102,7 @@ function updateModel() {
 
 		lines=[]
 
-		const seenGroups = new Set();
+		seenGroups = new Set();
 
 
 		if (Hlines.checked == true){
@@ -263,7 +265,7 @@ if (modtype!=null){
 			
 		}
 
-		//updateModel();
+		updateModel();
 
 		if (modtype.value=='none' && data==null){
 			autoscale(true,400,900,0,10)

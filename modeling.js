@@ -218,9 +218,9 @@ if (modtype!=null){
 			}
 			
 		}
-		
+
+		updateModel();		
 		autoscale();
-		//updateModel();
 
 	});
 

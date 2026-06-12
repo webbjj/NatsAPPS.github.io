@@ -70,7 +70,8 @@ xmax=50.0;
 ymin=0.98;
 ymax=1.02;
 xlabel='Time (Days)';
-ylabel='Normalized Brightness';updateModel();
+ylabel='Normalized Brightness';
+updateModel();
 
 // Reset application
 document.getElementById('reset').addEventListener('click',function(event) {
@@ -130,7 +131,7 @@ document.getElementById('axiscontrols').addEventListener('input', function(event
 
 //Autoscale button
 document.getElementById('autoscale').addEventListener('click', function () {
-		autoscale(true,-1,1,-1,1,0.001);
+		autoscale(true,null,null,null,null,0.001);
 		updateModel();
 });
 
