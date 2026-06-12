@@ -2,8 +2,8 @@
 const Lsolar=3.828e26, sigma=5.670374419e-8, AU=1.495978707e11;
 
 function linear(x,A,B){
-	N=x.length;
-	y=[];
+	let N=x.length;
+	let y=[];
 	for (let i = 0; i < N; i++) {
 		y[i]=A*x[i]+B;
 	}
@@ -11,8 +11,8 @@ function linear(x,A,B){
 }
 
 function powerlaw(x,A,B){
-	N=x.length
-	y=[]
+	let N=x.length
+	let y=[]
 	for (let i = 0; i < N; i++) {
 		y[i]=A*(Math.pow(x[i],B));
 	}
@@ -20,8 +20,8 @@ function powerlaw(x,A,B){
 }
 
 function exponential(x,A,B){
-	N=x.length
-	y=[]
+	let N=x.length
+	let y=[]
 	for (let i = 0; i < N; i++) {
 		y[i]=A*Math.exp(x[i]*B)
 	}
@@ -29,8 +29,8 @@ function exponential(x,A,B){
 }
 
 function sinusoidal(x,A,B,C,D){
-	N=x.length
-	y=[]
+	let N=x.length
+	let y=[]
 	for (let i = 0; i < N; i++) {
 		y[i]=A*Math.sin(x[i]*B+C)+D
 	}
@@ -38,8 +38,8 @@ function sinusoidal(x,A,B,C,D){
 }
 
 function gaussian(x,A,B,C){
-	N=x.length
-	y=[]
+	let N=x.length
+	let y=[]
 	for (let i = 0; i < N; i++) {
 		y[i]=A*Math.exp(-1.0*((x[i]-B)**2.0)/(2.0*C*C))
 	}
@@ -47,8 +47,8 @@ function gaussian(x,A,B,C){
 }
 
 function teff(x,lum,alb){
-	N=x.length
-	y=[]
+	let N=x.length
+	let y=[]
 	for (let i = 0; i < N; i++) {
 		let d=Number(x[i])*AU;
 		let L=Number(lum)*Lsolar;
@@ -61,8 +61,8 @@ function teff(x,lum,alb){
 }
 
 function teq(x,lum,alb,gh){
-	N=x.length
-	y=[]
+	let N=x.length
+	let y=[]
 	for (let i = 0; i < N; i++) {
 		let d=Number(x[i])*AU;
 		let L=Number(lum)*Lsolar;
@@ -78,8 +78,8 @@ function teq(x,lum,alb,gh){
 
 function tsurf(x,lum,alb,gh){
 
-	N=x.length
-	y=[]
+	let N=x.length
+	let y=[]
 	for (let i = 0; i < N; i++) {
 		let d=Number(x[i])*AU;
 		let L=Number(lum)*Lsolar;

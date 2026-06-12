@@ -1,0 +1,136 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<meta charset="utf-8"/>
+	<head>
+		<title> Stellar Spectra Explorer </title>
+
+		<link rel="stylesheet" type="text/css" href="styles.css">
+
+	</head>
+
+	<body>
+
+		<div class="title">
+			<h1 style="margin:12px"> Stellar Spectra Explorer </h1>
+		</div>
+
+		<div id="content">
+
+			<div class="control">
+
+				<div class="panel">
+					<h2> Data </h2>
+					<div style="display:flex;gap:12px;flex-wrap:wrap">
+						<div class="button"> <button id="fileLoad">Open CSV</button> </div>
+						<div class="button"> <button id="reset">Reset</button> </div>
+					</div>
+
+					<input id="fileInput" type="file" accept=".csv,text/csv" style="display:none"/>
+
+
+				</div>
+
+				<div class="panel">
+					<h2> Model </h2>
+					<div style="display:flex;gap:12px;flex-wrap:wrap">
+
+						<select id="modelType">
+							<option value="none"> None </option>
+							<option value="Ostar"> O Star </option>
+							<option value="Bstar"> B Star</option>
+							<option value="Astar"> A Star </option>
+							<option value="Fstar"> F Star </option>
+							<option value="Gstar"> G Star </option>
+							<option value="Kstar"> K Star </option>
+							<option value="Mstar"> M Star </option>
+
+						</select>
+
+	 					<label><input type="checkbox" id="showmod"/> Show</label>
+
+					</div>
+
+					<br>
+
+
+					<div>
+						<label id="vlabel" hidden> v<sub>r</sub> = <input type="number" id="vrad" value="0" step="5" min="-250" max="250"> km/s </label>
+					</div>
+
+					<div>
+						<label id="Alabel"> Amp = <input type="number" id="amp" value="1" step="0.1" min="0.0" max="100" disabled> </label>
+					</div>
+
+					<div id="modelFormula"> <p> --------------- </p> </div>
+
+					<br>
+
+
+					<div id="modelParams" class="model-grid"> 
+
+						<h3> Rest Absorption Lines </h3>
+
+						<div class="param-row">
+							<label><input type="checkbox" id="Hlines" disabled/> H<sub>alpha</sub> and H<sub>beta </label>
+						</div>
+
+						<div class="param-row">
+							<label><input type="checkbox" id="Helines" disabled /> HeI and HeII</label>
+						</div>
+
+						<div class="param-row">
+							<label><input type="checkbox" id="Mlines" disabled/> Heavy Elements</label>
+						</div>
+
+					</div>
+
+				</div>
+
+      			<div class="panel">
+
+					<h2> Plot Controls </h2>
+
+					<div id='axiscontrols'>
+
+					<div style="display:flex;gap:12px;flex-wrap:wrap">
+ 						<label>X Min <input type="number" id="xmin" value="4000", step="10"> </label>
+ 						<label>X Max <input type="number" id="xmax" value="9000", step="10"> </label>
+ 					</div>
+ 					<br>
+ 					<div style="display:flex;gap:12px;flex-wrap:wrap">
+ 						<label>Y Min <input type="number" id="ymin" value="0", step="0.1"> </label>
+ 						<label>Y Max <input type="number" id="ymax" value="10", step="0.1"> </label>
+				    </div>
+
+					</div>
+
+				    <br>
+
+ 					<div style="display:flex; flex-direction:column; gap:12px;">
+ 						<button id="autoscale">Autoscale</button>
+ 						<div style="display:flex;gap:12px;flex-wrap:wrap">
+	 						<label><input type="checkbox" id="xlogplot"/> Log X-Axis</label>
+	 						<label><input type="checkbox" id="ylogplot"/> Log Y-Axis</label>
+ 						</div>
+				    </div>
+
+
+				</div>
+
+
+			</div>
+
+
+			<div class="figure">
+      			<div id="plot" style="height:100%"></div>
+			</div>
+
+		</div>
+
+		<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+		<script type="text/javascript" src="plotting.js"></script>
+		<script type="text/javascript" src="datasets.js"></script>
+		<script type="text/javascript" src="spectra.js"></script>
+
+	</body>
+</html>

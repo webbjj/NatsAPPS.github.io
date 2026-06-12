@@ -8,6 +8,9 @@ var data = null;
 var model = null;
 var range = null;
 var point = null;
+var line = null;
+var lines = null;
+
 var annos = [];
 
 var xlabel='X';
@@ -68,6 +71,16 @@ function makePlot(){
 		outData.push(point);
 	}
 
+	if (line != null) {
+		outData.push(line);
+	}
+
+	if (lines != null) {
+		for (let i = 0; i < lines.length; i++) {
+			outData.push(lines[i]);
+		}
+	}
+
 	//Plot via Plotly
 	Plotly.react(plot,outData,{
 			xaxis:{title:xlabel,range:[xlower,xupper], type:xtype},
@@ -82,36 +95,64 @@ function makePlot(){
 }
 
 // Scale x and y axis to show data and model
-function autoscale(includeModel = true, xmin0=-1, xmax0=1,ymin0=-1,ymax0=1,ybuff=0.0) {
+function autoscale(includeModel = true, xmin0=null, xmax0=null,ymin0=null,ymax0=null,ybuff=0.0, doPlot=true) {
+
 
 	if (data == null && model == null) {
-		xmin=xmin0;
-		xmax=xmax0;
-		ymin=ymin0;
-		ymax=ymax0;
+        xmin = xmin0 ?? -1;
+        xmax = xmax0 ?? 1;
+        ymin = ymin0 ?? -1;
+        ymax = ymax0 ?? 1;
 	} else {
-	    xmin =  Infinity;
-	    xmax = -Infinity;
-	    ymin =  Infinity;
-	    ymax = -Infinity;
-	}
 
-	if (model != null && includeModel){
+	    xmin = xmin0 ?? -Infinity;
+	    xmax = xmax0 ?? Infinity;
+	    ymin = ymin0 ?? -Infinity;
+	    ymax = ymax0 ?? Infinity;
 
-		xmin = Math.min(xmin,Math.min(...model.x));
-		xmax = Math.max(xmax,Math.max(...model.x));
-		ymin = Math.min(ymin,Math.min(...model.y));
-		ymax = Math.max(ymax,Math.max(...model.y));
+		if (model != null && includeModel) {
+			var xall=model.x;
+			var yall=model.y;
+
+			if (data != null){
+
+				xall = [...xall, ...data.x];
+				yall = [...yall, ...data.y];
+
+			}
+		} else if (data != null){
+			var xall=data.x;
+			var yall=data.y;	
+		} else {
+			var xall=model.x;
+			var yall=model.y;
+		}
+
+		//Filter Arrays
+
+		const filteredX = xall.filter((xVal,index) =>{
+			const yVal = yall[index];
+
+			return xVal >= xmin &&
+	               xVal <= xmax &&
+	               yVal >= ymin &&
+	               yVal <= ymax;
+		});
+
+		const filteredY = yall.filter((yVal,index) =>{
+			const xVal = xall[index];
+
+			return xVal >= xmin &&
+	               xVal <= xmax &&
+	               yVal >= ymin &&
+	               yVal <= ymax;
+		});
+
+		xmin = xmin0 ?? Math.min(...filteredX);
+		xmax = xmax0 ?? Math.max(...filteredX);
+		ymin = ymin0 ?? Math.min(...filteredY);
+		ymax = ymax0 ?? Math.max(...filteredY);
 		
-
-	}
-
-	if (data != null) {
-   		xmin = Math.min(xmin, Math.min(...data.x));
-   		xmax = Math.max(xmax, Math.max(...data.x));
-
-   		ymin = Math.min(ymin, Math.min(...data.y));
-   		ymax = Math.max(ymax, Math.max(...data.y));
 	}
 
 	//Add a buffer for transit method. Treated as a percent
@@ -125,7 +166,14 @@ function autoscale(includeModel = true, xmin0=-1, xmax0=1,ymin0=-1,ymax0=1,ybuff
 	document.getElementById('ymin').value=String(ymin);
 	document.getElementById('ymax').value=String(ymax);
 
-	makePlot();
+	if (doPlot==true) {
+		if (model==null){
+			makePlot();
+		} else {
+			updateModel();
+		}
+	}
+
 };
 
 if (ismodel==null) {
@@ -228,7 +276,9 @@ if (loader!=null){
 
 				data = { x:xdata, y:ydata, type:'scatter', mode:'lines+markers', name:'Data', line:{color:'#4DA3FF', width:2}, marker:{color:'#4DA3FF'}};
 
-				autoscale(includeModel = false);
+				autoscale(includeModel=false);
+				updateModel();
+				autoscale()
 
 	    	}
 

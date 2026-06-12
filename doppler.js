@@ -76,7 +76,7 @@ document.getElementById('reset').addEventListener('click',function(event) {
     range=null;
     model=null;
     point=null;
-    annos=null;
+    annos=[];
 
     if (loader){
 		document.getElementById('fileInput').value = '';
@@ -139,11 +139,13 @@ function linkSlider(sliderId, numberId) {
     // Slider → Number
     slider.addEventListener('input', () => {
         number.value = slider.value;
+        updateModel();
     });
 
     // Number → Slider
     number.addEventListener('input', () => {
         slider.value = number.value;
+        updateModel();
     });
 }
 

@@ -102,8 +102,6 @@ function updateModel() {
 
 	annos = [];  // clear previous annotations
 
-	if (false) {
-
 	annos.push({
 	    x: Semi,
 	    y: tlocal,
@@ -117,8 +115,6 @@ function updateModel() {
 	    bgcolor: 'rgba(0,0,0,0.7)',
 	    font: { color: 'white' }
 	});
-
-	}
 
 	makePlot()
 
@@ -139,7 +135,7 @@ document.getElementById('reset').addEventListener('click',function(event) {
     range=null;
     model=null;
     point=null;
-    annos=null;
+    annos=[];
 
     document.getElementById('xlogplot').checked = false;
     document.getElementById('ylogplot').checked = false;

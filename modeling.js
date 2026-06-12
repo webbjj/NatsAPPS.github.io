@@ -63,17 +63,19 @@ function updateModel() {
 			    marker: {color:'orange'}
 			};
 
+		} else {
+			model=null;
 		}
 
 	} else {
 		model=null;
 	}
 
-	makePlot()
+	makePlot();
 
 }
 
-updateModel()
+updateModel();
 
 
 if (modtype!=null){
@@ -107,11 +109,10 @@ if (modtype!=null){
 		document.getElementById('modC_slider').disabled = true;
 		document.getElementById('modD_slider').disabled = true;
 		modtype.value='none';
-		modformula.textContent= '---------------';
+		modformula.innerHTML = '<p></p> <p> --------------- </p>';
 
 		autoscale();
-
-		updateModel()
+		updateModel();
 	});
 
 	//Adjust axis manually and then plot in real time
@@ -218,7 +219,8 @@ if (modtype!=null){
 			
 		}
 		
-		updateModel();
+		autoscale();
+		//updateModel();
 
 	});
 

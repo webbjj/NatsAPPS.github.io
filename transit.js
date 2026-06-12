@@ -37,8 +37,6 @@ function updateModel() {
 
 	var N=Math.max(1000,Math.ceil(dx/dt));
 
-	console.log(dt,dx,N);
-
 	for (let i = 0; i < N; i++) {
 		xmod[i]=xminNum+i*dx/(N-1);
 	}
@@ -81,7 +79,7 @@ document.getElementById('reset').addEventListener('click',function(event) {
     range=null;
     model=null;
     point=null;
-    annos=null;
+    annos=[];
 
     if (loader){
 		document.getElementById('fileInput').value = '';
@@ -98,7 +96,7 @@ document.getElementById('reset').addEventListener('click',function(event) {
 	ymax=1.02;
 
 	xlabel='Time (Days)';
-	ylabel='NOrmalized Brightness';
+	ylabel='Normalized Brightness';
 
 	document.getElementById('Mstar').value=1.0;
 	document.getElementById('Rstar').value=1.0;
@@ -132,7 +130,7 @@ document.getElementById('axiscontrols').addEventListener('input', function(event
 
 //Autoscale button
 document.getElementById('autoscale').addEventListener('click', function () {
-		autoscale(true,-1,1,-1,1,ybuff=0.001);
+		autoscale(true,-1,1,-1,1,0.001);
 		updateModel();
 });
 
@@ -147,11 +145,13 @@ function linkSlider(sliderId, numberId) {
     // Slider → Number
     slider.addEventListener('input', () => {
         number.value = slider.value;
+        updateModel();
     });
 
     // Number → Slider
     number.addEventListener('input', () => {
         slider.value = number.value;
+        updateModel();
     });
 }
 
@@ -167,7 +167,7 @@ document.getElementById('modelParams').addEventListener('input', function () {
 	var Mstar=Number(document.getElementById('Mstar').value);
 	var Rstar=Number(document.getElementById('Rstar').value);
 
-	var Rplanet=Number(document.getElementById('Rplanet').value)*rjupiter_to_rsolar;;
+	var Rplanet=Number(document.getElementById('Rplanet').value)*rjupiter_to_rsolar;
 	var Tplanet=Number(document.getElementById('Tplanet').value)/365.0;
 	var Semi=period_to_semi(Tplanet,Mstar,0.0);
 
